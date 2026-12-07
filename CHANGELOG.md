@@ -1,3 +1,10 @@
+## [1.21.1](https://github.com/xavidop/diamond/compare/v1.21.0...v1.21.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **web:** show Australian Baseball League team logos ([#194](https://github.com/xavidop/diamond/issues/194)) ([6408fe3](https://github.com/xavidop/diamond/commit/6408fe332b04048cd391412c3c8a21d2a09bca56))
+
 # [1.21.0](https://github.com/xavidop/diamond/compare/v1.20.0...v1.21.0) (2026-11-05)
 
 
