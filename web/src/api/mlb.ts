@@ -359,6 +359,20 @@ export function playerHeadshotUrl(personId: number | string, size = 213) {
   return `https://img.mlbstatic.com/mlb-photos/image/upload/d_people:generic:headshot:67:current.png/w_${size},q_auto:best/v1/people/${personId}/headshot/67/current`;
 }
 
+/**
+ * Teams MLB's logo CDN has no artwork for (it answers 404), mapped to the
+ * club's own site, which serves a square logo at `/favicon/<host>.png`.
+ * Today that is every Australian Baseball League club.
+ */
+const CLUB_SITE_LOGOS: Record<string, string> = {
+  "4064": "adelaidegiants.com.au",
+  "4065": "brisbanebandits.com.au",
+  "4068": "perthheat.com.au",
+  "4069": "sydneybluesox.com.au",
+};
+
 export function teamLogoUrl(teamId: number | string) {
+  const clubSite = CLUB_SITE_LOGOS[String(teamId)];
+  if (clubSite) return `https://${clubSite}/favicon/${clubSite}.png`;
   return `https://www.mlbstatic.com/team-logos/${teamId}.svg`;
 }
